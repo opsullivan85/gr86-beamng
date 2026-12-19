@@ -1,0 +1,19 @@
+{
+  "Configuration": "GR86 2025 Base (6M)",
+  "Description": "2025 Toyota GR86 base-trim replica built on the Ibishu BX coupe: 2.4L 228 hp / 184 lb-ft, 6-speed manual, 4.10 Torsen LSD, 215/45R17 summer tires, white.",
+  "Drivetrain": "RWD",
+  "Transmission": "Manual",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "NA",
+  "Body Style": "Coupe",
+  "Country": "Japan",
+  "Years": {
+    "min": 2025,
+    "max": 2025
+  },
+  "Config Type": "Custom",
+  "Value": 30500,
+  "Weight": 1275,
+  "Power": 228,
+  "Torque": 250
+}

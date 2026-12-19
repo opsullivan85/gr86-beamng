@@ -1,0 +1,121 @@
+"bx_gr86_DSE": {
+    "information":{
+        "authors":"BeamNG (SBR4 DSE), GR86 conversion",
+        "name":"GR86 VSC / TRAC (Stability & Traction Control)",
+        "value":250,
+    },
+    "slotType" : "bx_gr86_DSE",
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/CMU", {"name":"CMU"}]
+        ["drivingDynamics/sensors/sensorHub"]
+        ["drivingDynamics/sensors/virtualSensors" {"name":"sensors"}]
+        ["drivingDynamics/sensors/vehicleData" {"name":"vehicleData"}]
+        ["drivingDynamics/supervisors/components/motorTorqueControl" {"name":"motorTorqueControl"}]
+        ["drivingDynamics/supervisors/components/brakeControl" {"name":"brakeControl"}]
+        ["drivingDynamics/supervisors/yawControl" {"name": "yawControl"}]
+        ["drivingDynamics/supervisors/yawProviders/STMEstimate"]
+        ["drivingDynamics/supervisors/tractionControl" {"name": "tractionControl"}]
+        ["drivingDynamics/supervisors/slipProviders/virtualSpeedSlip"]
+        ["driveModes"]
+    ],
+    "vehicleData": {
+        "skewStiffnessFront": 115000,
+        "skewStiffnessRear": 125000
+    },
+    "tractionControl": {
+        "tractionControlledMotors": ["mainEngine"]
+    },
+    "motorTorqueControl": {
+        "useForTractionControl": true,
+        "useForYawControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  0.15,                0.5,    1.4,    0.1,    20,                 5]
+            ]
+        },
+        "yawControl": {
+            "yawControlledMotors": ["mainEngine"]
+            "PIDSettings": [
+                ["type",        "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["yawAV",       1.0,    0.7,     0.0,   50,                20,              ]
+                ["slipAngle",   2.0,    1.0,     0.0,   10,                 1,               ]
+            ],
+            "yawAVThreshold": 0.4
+            "slipAngleThreshold": 0.05
+        }
+    },
+    "brakeControl": {
+        "useForTractionControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "slipRangeThreshold",   "maxVelocity"    "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  0.1,                0.2,                    10,              1,      1.5,    0,      20,                 2]
+            ]
+        },
+        "yawControl": {
+            "PIDSettings": [
+                ["type",        "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["yawAV",       2.0,    0.5,     0.0,   100,                10,              ]
+                ["slipAngle",   2.0,    1.0,     0.0,   10,                 1,               ]
+            ],
+            "yawAVThreshold": 0.4
+            "slipAngleThreshold": 0.08
+        }
+    },
+    "driveModes": {
+        "enabledModes":["normal", "track", "tracOff", "off"]
+        "defaultMode": "normal"
+        "defaultSettings": [
+            ["type"]
+            ["controller", {"controllerName":"tractionControl", "isEnabled":true}]
+            ["controller", {"controllerName":"yawControl", "isEnabled":true}]
+            ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default"}]
+            ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default"}]
+        ],
+        "modes": {
+            "normal": {
+                "name": "Normal",
+                "order": 10,
+                "settings": [
+                    ["type"]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"VSC","icon":"powertrain_esc","color":"238BE6", "offColor":"343434"}]
+                ],
+            },
+            "track": {
+                "name": "Track (VSC/TRAC late)",
+                "order": 20,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": true, "yawControl.isEnabled": true, "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.25, "yawControl.yawAvThreshold": 0.8, "yawControl.slipAngleThreshold": 0.12}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": true, "yawControl.isEnabled": true, "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.2, "yawControl.yawAvThreshold": 0.8, "yawControl.slipAngleThreshold": 0.16}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"TRACK","icon":"powertrain_esc","color":"F2A53A", "offColor":"343434"}]
+                ],
+            },
+            "tracOff": {
+                "name": "TRAC Off",
+                "order": 30,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"tractionControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"TRAC OFF","icon":"powertrain_esc","color":"F2A53A", "offColor":"343434"}]
+                ],
+            },
+            "off": {
+                "name": "VSC Off",
+                "order": 40,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"tractionControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"yawControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false, "yawControl.isEnabled": false}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false, "yawControl.isEnabled": false}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"VSC OFF","icon":"powertrain_esc","color":"F03E3E", "offColor":"343434"}]
+                ],
+            },
+        },
+    },
+},

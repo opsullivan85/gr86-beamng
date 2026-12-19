@@ -1,0 +1,60 @@
+{
+  "Body Style":"Coupe",
+  "Config Type":"Custom",
+  "Configuration":"rally 86",
+  "Country":"Japan",
+  "Derby Class":"Sports Car",
+  "InsuranceClass":"dailyDriver",
+  "Population":2500,
+  "Type":"Car",
+  "Value":30500,
+  "Years":{
+    "max":2025,
+    "min":2025
+  },
+  "defaultMultiPaintSetup":{
+    "name":"rally 86 Multi Paint Setup",
+    "paint1":{
+      "baseColor":[
+        0.9200000166893,
+        0.9200000166893,
+        0.91000002622604,
+        1.2000000476837
+      ],
+      "class":"hidden",
+      "clearcoat":1,
+      "clearcoatRoughness":0.0399999991,
+      "metallic":0,
+      "name":"rally 86 Paint 1",
+      "roughness":0.550000012
+    },
+    "paint2":{
+      "baseColor":[
+        0.9200000166893,
+        0.9200000166893,
+        0.91000002622604,
+        1.2000000476837
+      ],
+      "class":"hidden",
+      "clearcoat":1,
+      "clearcoatRoughness":0.0399999991,
+      "metallic":0,
+      "name":"rally 86 Paint 2",
+      "roughness":0.550000012
+    },
+    "paint3":{
+      "baseColor":[
+        0.9200000166893,
+        0.9200000166893,
+        0.91000002622604,
+        1.2000000476837
+      ],
+      "class":"hidden",
+      "clearcoat":1,
+      "clearcoatRoughness":0.0399999991,
+      "metallic":0,
+      "name":"rally 86 Paint 3",
+      "roughness":0.550000012
+    }
+  }
+}

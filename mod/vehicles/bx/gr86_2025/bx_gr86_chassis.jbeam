@@ -1,0 +1,651 @@
+{
+"bx_steering_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Steering Rack (13.5:1)",
+        "value":150,
+    },
+    "slotType" : "bx_steering",
+    "slots2": [
+        ["name",              "allowTypes",          "denyTypes", "default", "description"],
+        ["bx_power_steering", ["bx_power_steering"], [],          "bx_power_steering_gr86", "Power Steering (EPS)"],
+        ["bx_gr86_DSE",       ["bx_gr86_DSE"],       [],          "bx_gr86_DSE",       "VSC / TRAC"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["bx_tierod_F", ["bx_tierod_F", "bx_steeringbox_F", "bx_lowermounts_a_F"]],
+    ],
+    "rails": {
+        "steeringrack":{
+            "links:":["fh6r", "fh6l"], "broken:":[], "looped":false, "capped":true,
+        },
+    },
+    "slidenodes": [
+        ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"],
+        ["fx5r", "steeringrack", true, true, 0.0, 15001000, "FLT_MAX", "FLT_MAX"],
+        ["fx5l", "steeringrack", true, true, 0.0, 15001000, "FLT_MAX", "FLT_MAX"],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //--steering rod--
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"bx_tierod_F"},
+         {"nodeWeight":5.25},
+         ["fh6r", -0.3061, -1.171, 0.2845],
+         ["fh6l",  0.3061, -1.171, 0.2845],
+         {"group":""},
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$toe_FR", "range", "", "Wheel Alignment", 1.0008, 0.99, 1.01, "Toe Adjust", "Adjusts the wheel toe-in angle", {"subCategory":"Front"}],
+        ["$steer_center_F", "range", "", "Wheel Alignment", 0, -0.002, 0.002, "Steering L/R Trim", "Fine tunes the centerpoint of the steering", {"subCategory":"Front"}]
+    ],
+    "beams": [
+            ["id1:","id2:"],
+            //tie rods
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+            {"beamSpring":10001000,"beamDamp":100,"beamDeform":101500,"beamStrength":125000},
+            ["fh6r","fh6l", {"vkTag":"steer_rack_F"}],
+            {"beamSpring":18001000,"beamDamp":100},
+            {"beamDeform":65000,"beamStrength":125000},
+            ["fh3r","fh6r", {"vkTag":"steer_link_FR", "beamPrecompression":"$=$toe_FR+$steer_center_F","beamPrecompressionTime":0.5}],
+            ["fh3l","fh6l", {"vkTag":"steer_link_FL", "beamPrecompression":"$=$toe_FR-$steer_center_F","beamPrecompressionTime":0.5}],
+            //steering damper
+            {"deformLimitExpansion":""},
+            {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1.0, "beamShortBound":1.0},
+            {"beamLimitSpring":0,"beamLimitDamp":0},
+            {"beamSpring":0, "beamDamp":60},
+            ["fh3r","fx1r", {"beamDampVelocitySplit":0.1,"beamDampFast":800,"dampCutoffHz":750}],
+            ["fh3l","fx1l", {"beamDampVelocitySplit":0.1,"beamDampFast":800,"dampCutoffHz":750}],
+            ["fh5r","fx2r", {"beamDampVelocitySplit":0.1,"beamDampFast":800,"dampCutoffHz":750}],
+            ["fh5l","fx2l", {"beamDampVelocitySplit":0.1,"beamDampFast":800,"dampCutoffHz":750}],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+            {"deformLimitExpansion":1.1},
+    ],
+    "triangles": [
+          ["id1:","id2:","id3:"],
+          {"triangleType":"NONCOLLIDABLE"},
+          ["fx2r", "fx5r", "fx2l"],
+          ["fx5r", "fx5l", "fx2l"],
+          ["fh6l", "fx2l", "fx5l"],
+          ["fx5r", "fx2r", "fh6r"],
+          {"triangleType":"NORMALTYPE"},
+    ],
+    "hydros": [
+            ["id1:","id2:"],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+            {"beamSpring":10001000,"beamDamp":50,"beamDeform":"FLT_MAX","beamStrength":92500},
+            ["fh6r","fx5l", {"factor":-0.1192,"steeringWheelLock":450,"inRate":1.25,"outRate":1.25}],
+            ["fh6l","fx5r", {"factor": 0.1192,"steeringWheelLock":450,"inRate":1.25,"outRate":1.25}],
+            {"beamPrecompression":1.0, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+    ],
+    "input": {
+        "FFBcoef":"$=$ffbstrength*9",
+    },
+},
+"bx_power_steering_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Electric Power Steering",
+        "value":300,
+    },
+    "slotType" : "bx_power_steering",
+    "controller": [
+        ["fileName"],
+        ["powerSteering", {"strengthFast":1, "strengthSlow": 0.25, "speedSlow": 1, "speedFast": 22, "constantOffset":-0.05}],
+    ],
+},
+"bx_gr86_DSE": {
+    "information":{
+        "authors":"BeamNG (SBR4 DSE), GR86 conversion",
+        "name":"GR86 VSC / TRAC (Stability & Traction Control)",
+        "value":250,
+    },
+    "slotType" : "bx_gr86_DSE",
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/CMU", {"name":"CMU"}]
+        ["drivingDynamics/sensors/sensorHub"]
+        ["drivingDynamics/sensors/virtualSensors" {"name":"sensors"}]
+        ["drivingDynamics/sensors/vehicleData" {"name":"vehicleData"}]
+        ["drivingDynamics/supervisors/components/motorTorqueControl" {"name":"motorTorqueControl"}]
+        ["drivingDynamics/supervisors/components/brakeControl" {"name":"brakeControl"}]
+        ["drivingDynamics/supervisors/yawControl" {"name": "yawControl"}]
+        ["drivingDynamics/supervisors/yawProviders/STMEstimate"]
+        ["drivingDynamics/supervisors/tractionControl" {"name": "tractionControl"}]
+        ["drivingDynamics/supervisors/slipProviders/virtualSpeedSlip"]
+        ["driveModes"]
+    ],
+    "vehicleData": {
+        "skewStiffnessFront": 115000,
+        "skewStiffnessRear": 125000
+    },
+    "tractionControl": {
+        "tractionControlledMotors": ["mainEngine"]
+    },
+    "motorTorqueControl": {
+        "useForTractionControl": true,
+        "useForYawControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  0.15,                0.5,    1.4,    0.1,    20,                 5]
+            ]
+        },
+        "yawControl": {
+            "yawControlledMotors": ["mainEngine"]
+            "PIDSettings": [
+                ["type",        "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["yawAV",       1.0,    0.7,     0.0,   50,                20,              ]
+                ["slipAngle",   2.0,    1.0,     0.0,   10,                 1,               ]
+            ],
+            "yawAVThreshold": 0.4
+            "slipAngleThreshold": 0.05
+        }
+    },
+    "brakeControl": {
+        "useForTractionControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "slipRangeThreshold",   "maxVelocity"    "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  0.1,                0.2,                    10,              1,      1.5,    0,      20,                 2]
+            ]
+        },
+        "yawControl": {
+            "PIDSettings": [
+                ["type",        "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["yawAV",       2.0,    0.5,     0.0,   100,                10,              ]
+                ["slipAngle",   2.0,    1.0,     0.0,   10,                 1,               ]
+            ],
+            "yawAVThreshold": 0.4
+            "slipAngleThreshold": 0.08
+        }
+    },
+    "driveModes": {
+        "enabledModes":["normal", "track", "tracOff", "off"]
+        "defaultMode": "normal"
+        "defaultSettings": [
+            ["type"]
+            ["controller", {"controllerName":"tractionControl", "isEnabled":true}]
+            ["controller", {"controllerName":"yawControl", "isEnabled":true}]
+            ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default"}]
+            ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default"}]
+        ],
+        "modes": {
+            "normal": {
+                "name": "Normal",
+                "order": 10,
+                "settings": [
+                    ["type"]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"VSC","icon":"powertrain_esc","color":"238BE6", "offColor":"343434"}]
+                ],
+            },
+            "track": {
+                "name": "Track (VSC/TRAC late)",
+                "order": 20,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": true, "yawControl.isEnabled": true, "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.25, "yawControl.yawAvThreshold": 0.8, "yawControl.slipAngleThreshold": 0.12}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": true, "yawControl.isEnabled": true, "tractionControl.wheelGroupSettings.mainEngine.slipThreshold": 0.2, "yawControl.yawAvThreshold": 0.8, "yawControl.slipAngleThreshold": 0.16}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"TRACK","icon":"powertrain_esc","color":"F2A53A", "offColor":"343434"}]
+                ],
+            },
+            "tracOff": {
+                "name": "TRAC Off",
+                "order": 30,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"tractionControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"TRAC OFF","icon":"powertrain_esc","color":"F2A53A", "offColor":"343434"}]
+                ],
+            },
+            "off": {
+                "name": "VSC Off",
+                "order": 40,
+                "settings": [
+                    ["type"]
+                    ["controller", {"controllerName":"tractionControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"yawControl", "isEnabled":false}]
+                    ["controller", {"controllerName":"motorTorqueControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false, "yawControl.isEnabled": false}]
+                    ["controller", {"controllerName":"brakeControl", "tractionControl": "default", "yawControl": "default", "tractionControl.isEnabled": false, "yawControl.isEnabled": false}]
+                    ["simpleControlButton", {"buttonId":"dse", "uiName":"VSC OFF","icon":"powertrain_esc","color":"F03E3E", "offColor":"343434"}]
+                ],
+            },
+        },
+    },
+},
+"bx_strut_F_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Front Struts",
+        "value":300,
+    },
+    "slotType" : "bx_strut_F",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["bx_strut_F", ["bx_shocktop_F","bx_shockbottom_F","bx_strut_F"]],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //front springs with soft initial bump stop
+          {"beamPrecompression":1, "beamType":"|BOUNDED","beamLongBound":1,"beamShortBound":1},
+          {"beamDeform":12000,"beamStrength":160000},
+          {"beamSpring":28400,"beamDamp":0},
+          {"beamLimitSpring":37000,"beamLimitDamp":1000},
+          ["fh4r","fs1r", {"vkTag":"spring_FR", "name":"spring_FR","precompressionRange":0.0908,"longBoundRange":1,"shortBoundRange":0.138,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500,
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":20,"volumeFactor":1.7,"decayFactor":15,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":1200}],
+          ["fh4l","fs1l", {"vkTag":"spring_FL", "name":"spring_FL","precompressionRange":0.0908,"longBoundRange":1,"shortBoundRange":0.138,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500,
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":20,"volumeFactor":1.7,"decayFactor":15,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":1200}],
+          //dampers
+          {"beamSpring":0,"beamDamp":4010},
+          {"beamLimitSpring":0,"beamLimitDamp":0},
+          ["fh1r","fs1r", {"vkTag":"damper_FR", "name":"damper_FR","beamDampFast":2158,"beamDampRebound":8009,"beamDampReboundFast":4544,"beamDampVelocitySplit":0.07,"dampCutoffHz":500}],
+          ["fh1l","fs1l", {"vkTag":"damper_FL", "name":"damper_FL","beamDampFast":2158,"beamDampRebound":8009,"beamDampReboundFast":4544,"beamDampVelocitySplit":0.07,"dampCutoffHz":500}],
+          //high speed choking
+          {"beamSpring":0,"beamDamp":0},
+          ["fh1r","fs1r", {"beamDampFast":3000,"beamDampRebound":0,"beamDampReboundFast":0,"beamDampVelocitySplit":3,"dampCutoffHz":500}],
+          ["fh1l","fs1l", {"beamDampFast":3000,"beamDampRebound":0,"beamDampReboundFast":0,"beamDampVelocitySplit":3,"dampCutoffHz":500}],
+
+          //harder bump stop
+          {"beamSpring":0,"beamDamp":0},
+          {"beamLimitSpring":251000,"beamLimitDamp":10000},
+          ["fh4r","fs1r", {"longBoundRange":0.08,"shortBoundRange":0.075,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["fh4l","fs1l", {"longBoundRange":0.08,"shortBoundRange":0.075,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"bx_coilover_R_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Rear Coilovers",
+        "value":300,
+    },
+    "slotType" : "bx_coilover_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["bx_coilover_R", ["bx_shockbottom_R","bx_shocktop_R"]],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //rear springs with soft initial bump stop
+          {"beamPrecompression":1, "beamType":"|BOUNDED","beamLongBound":1,"beamShortBound":1},
+          {"beamDeform":12000,"beamStrength":160000},
+          {"beamSpring":26745,"beamDamp":0},
+          {"beamLimitSpring":34500,"beamLimitDamp":1000},
+          ["rh2r","r1rr", {"vkTag":"spring_RR", "name":"spring_RR","precompressionRange":0.0767,"longBoundRange":1,"shortBoundRange":0.144,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500,
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":20,"volumeFactor":1.7,"decayFactor":15,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":1200}],
+          ["rh2l","r1ll", {"vkTag":"spring_RL", "name":"spring_RL","precompressionRange":0.0767,"longBoundRange":1,"shortBoundRange":0.144,"boundZone":0.06,"beamLimitDampRebound":0,"dampCutoffHz":500,
+              "soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":20,"volumeFactor":1.7,"decayFactor":15,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":1200}],
+          //dampers
+          {"beamSpring":0,"beamDamp":3254},
+          {"beamLimitSpring":0,"beamLimitDamp":0},
+          ["rh2r","r1rr", {"vkTag":"damper_RR", "name":"damper_RR","beamDampFast":1930,"beamDampRebound":6397,"beamDampReboundFast":3309,"beamDampVelocitySplit":0.06,"dampCutoffHz":500}],
+          ["rh2l","r1ll", {"vkTag":"damper_RL", "name":"damper_RL","beamDampFast":1930,"beamDampRebound":6397,"beamDampReboundFast":3309,"beamDampVelocitySplit":0.06,"dampCutoffHz":500}],
+          //high speed choking
+          {"beamSpring":0,"beamDamp":0},
+          ["rh2r","r1rr", {"beamDampFast":2000,"beamDampRebound":0,"beamDampReboundFast":0,"beamDampVelocitySplit":3,"dampCutoffHz":500}],
+          ["rh2l","r1ll", {"beamDampFast":2000,"beamDampRebound":0,"beamDampReboundFast":0,"beamDampVelocitySplit":3,"dampCutoffHz":500}],
+
+          //harder bump stop
+          {"beamSpring":0,"beamDamp":0},
+          {"beamLimitSpring":251000,"beamLimitDamp":10000},
+          ["rh2r","r1rr", {"longBoundRange":0.07,"shortBoundRange":0.07,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          ["rh2l","r1ll", {"longBoundRange":0.07,"shortBoundRange":0.07,"boundZone":0.05,"beamLimitDampRebound":0,"dampCutoffHz":500}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"bx_swaybar_F_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Front Sway Bar (18 mm)",
+        "value":100,
+    },
+    "slotType" : "bx_swaybar_F",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["bx_swaybar_F", ["swaybar_F"]],
+        ["bx_swaybar_F_link", ["swaybar_F_link", "swaybar_F"]],
+        ["bx_swaybar_F_mount", ["bx_body"]],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //anti-roll
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"swaybar_F"},
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeWeight":1.5},
+         //front anti-roll
+         ["arbfr", -0.5, -1.268, 0.365],
+         ["arbfl",  0.5, -1.268, 0.365],
+         {"group":""},
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        //21mm 581
+        //22mm 700
+        //23mm 836
+        //24mm 991
+        //25mm 1167
+        //26mm 1366
+        //27mm 1588
+        {"spring":1641, "damp":4, "deform":10000, "strength":9999999},
+        ["arbfr", "f10rr", "f10ll", "arbfl", {"vkTag":"arb_F"}],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--ANTI-ROLL--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":2501000,"beamDamp":100},
+          {"beamDeform":15000,"beamStrength":310000},
+          //end links
+          ["arbfr","fh7r", {"vkTag":"arb_link_FR"}],
+          ["arbfl","fh7l", {"vkTag":"arb_link_FL"}],
+          //rigids
+          ["arbfr","f10rr"],
+          ["arbfl","f10ll"],
+          ["arbfr","f10ll"],
+          ["arbfl","f10rr"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"bx_swaybar_R_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Rear Sway Bar (15 mm)",
+        "value":100,
+    },
+    "slotType" : "bx_swaybar_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["bx_swaybar_R", ["bx_lowerarm_R", "bx_lowermounts_R", "bx_body"]],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //anti-roll
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":""},
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeWeight":0.9},
+         //rear anti-roll
+         ["arbrr", -0.6200, 1.2450, 0.3],
+         ["arbrl",  0.6200, 1.2450, 0.3],
+         {"group":""},
+    ],
+    "torsionbars": [
+        ["id1:", "id2:", "id3:", "id4:"],
+        //14mm 190
+        //15mm 250
+        //16mm 324
+        //17mm 412
+        //18mm 518
+        //19mm 643
+        //20mm 790
+        //21mm 960
+        //22mm 1156
+        //23mm 1381
+        //24mm 1638
+        //25mm 1928
+        {"spring":510, "damp":4, "deform":"FLT_MAX", "strength":"FLT_MAX"},
+        ["arbrr", "rx2r", "rx2l", "arbrl", {"vkTag":"arb_R"}],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--ANTI-ROLL--
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":2501000,"beamDamp":100},
+          {"beamDeform":15000,"beamStrength":310000},
+          //end links
+          ["arbrr","rh1r", {"vkTag":"arb_link_RR"}],
+          ["arbrl","rh1l", {"vkTag":"arb_link_RL"}],
+          //rigids
+          ["arbrr","rx2r"],
+          ["arbrl","rx2l"],
+          ["arbrr","rx2l"],
+          ["arbrl","rx2r"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"bx_brake_F_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Front Brakes (294 mm vented)",
+        "value":350,
+    },
+    "slotType" : "bx_brake_F",
+    "slots2": [
+        ["name",       "allowTypes",   "denyTypes", "default",          "description"],
+        ["brakepad_F", ["brakepad_F"], [],          "brakepad_F_sport", "Front Brake Pads", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["brake_disc_plain", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.685,"y":-1.245, "z":0.35}, "scale":{"x":1.0,"y":1.07,"z":1.07}, "rot":{"x":0,"y":0,"z":0}, "materialOverride":[["disc_brake", "disc_brake_FR"]]}],
+        ["brake_disc_plain", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x":0.685,"y":-1.245, "z":0.35}, "scale":{"x":1.0,"y":1.07,"z":1.07}, "rot":{"x":180,"y":0,"z":0}, "materialOverride":[["disc_brake", "disc_brake_FL"]]}],
+        ["brake_caliper_4pot_plain", ["bx_hub_F"], [], {"pos":{"x":-0.685,"y":-1.245, "z":0.35}, "scale":{"x":1.0,"y":1.0,"z":1.0}, "rot":{"x":0,"y":0,"z":0}}],
+        ["brake_caliper_4pot_plain", ["bx_hub_F"], [], {"pos":{"x":0.685,"y":-1.245, "z":0.35}, "scale":{"x":1.0,"y":1.0,"z":1.0}, "rot":{"x":0,"y":180,"z":0}}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //brakes
+        {"brakeTorque":"$=$brakestrength*1575"},
+        {"brakeInputSplit":1},
+        {"brakeSplitCoef":1},
+        {"parkingTorque":0},
+        {"brakeSpring":100},
+
+        //brake thermals
+        {"enableBrakeThermals":true},
+        {"brakeDiameter":0.294},
+        {"brakeMass":7.0},
+        {"brakeType":"vented-disc"},
+        {"rotorMaterial":"steel"},
+        {"brakeVentingCoef":1.0},
+        //abs
+        {"absSlipRatioTarget":0.2},
+        //brake sounds
+        {"squealCoefNatural": 0.0, "squealCoefLowSpeed": 0.5}
+
+        //hub
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"enableHubcaps":false,"hasTire":false},
+        //general settings
+        {"hubRadius":0.145},
+        {"wheelOffset":-0.05},
+        {"hubWidth":0.05},
+        {"numRays":12},
+
+        //hub options
+        {"hubTreadBeamSpring":501000, "hubTreadBeamDamp":5},
+        {"hubPeripheryBeamSpring":501000, "hubPeripheryBeamDamp":5},
+        {"hubSideBeamSpring":801000, "hubSideBeamDamp":5},
+        {"hubNodeWeight":0.68},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.2},
+        {"hubBeamDeform":45500, "hubBeamStrength":87500},
+    ],
+},
+"bx_brake_R_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Rear Brakes (290 mm solid)",
+        "value":300,
+    },
+    "slotType" : "bx_brake_R",
+    "slots2": [
+        ["name",       "allowTypes",   "denyTypes", "default",          "description"],
+        ["brakepad_R", ["brakepad_R"], [],          "brakepad_R_sport", "Rear Brake Pads", {"coreSlot":true}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["brake_disc_plain", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.685,"y":1.25,"z":0.325}, "scale":{"x":1.0,"y":0.95,"z":0.95}, "rot":{"x":0,"y":0,"z":0}, "materialOverride":[["disc_brake", "disc_brake_RR"]]}],
+        ["brake_disc_plain", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x":0.685,"y":1.25,"z":0.325}, "scale":{"x":1.0,"y":0.95,"z":0.95}, "rot":{"x":180,"y":0,"z":0}, "materialOverride":[["disc_brake", "disc_brake_RL"]]}],
+        ["brake_caliper_standard_plain", ["bx_hub_R"], [], {"pos":{"x":-0.685,"y":1.25,"z":0.325}, "scale":{"x":1.0,"y":0.8,"z":0.95}, "rot":{"x":0,"y":0,"z":0}}],
+        ["brake_caliper_standard_plain", ["bx_hub_R"], [], {"pos":{"x":0.685,"y":1.25,"z":0.325}, "scale":{"x":1.0,"y":0.8,"z":0.95}, "rot":{"x":0,"y":180,"z":0}}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        //brakes
+
+        {"brakeTorque":"$=$brakestrength*1015"},
+        {"brakeInputSplit":0.65},
+        {"brakeSplitCoef":0.4},
+        {"parkingTorque":1500},
+        {"brakeSpring":100},
+
+        //brake thermals
+        {"enableBrakeThermals":true},
+        {"brakeDiameter":0.29},
+        {"brakeMass":4.5},
+        {"brakeType":"disc"},
+        {"rotorMaterial":"steel"},
+        {"brakeVentingCoef":0.8},
+        //abs
+        {"absSlipRatioTarget":0.16},
+        //brake sounds
+        {"squealCoefNatural": 0.0, "squealCoefLowSpeed": 0.0}
+
+        //hub
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"enableHubcaps":false,"hasTire":false},
+        //general settings
+        {"hubRadius":0.13},
+        {"wheelOffset":-0.05},
+        {"hubWidth":0.05},
+        {"numRays":12},
+
+        //hub options
+        {"hubTreadBeamSpring":501000, "hubTreadBeamDamp":5},
+        {"hubPeripheryBeamSpring":501000, "hubPeripheryBeamDamp":5},
+        {"hubSideBeamSpring":801000, "hubSideBeamDamp":5},
+        {"hubNodeWeight":0.6},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.2},
+        {"hubBeamDeform":45500, "hubBeamStrength":87500},
+    ],
+},
+"bx_fueltank_gr86": {
+    "information":{
+        "authors":"BeamNG, GR86 conversion",
+        "name":"GR86 Fuel Tank (50 L)",
+        "value":250,
+    },
+    "slotType" : "bx_fueltank",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["bx_fueltank", ["bx_body"]],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$fuel", "range", "L", "Chassis", 50, 0, 50, "Fuel Volume", "Initial fuel volume", {"stepDis":0.5}],
+    ],
+    "energyStorage": [
+        ["type", "name"],
+        ["fuelTank", "mainTank"],
+    ],
+    "mainTank": {
+        "energyType":"gasoline",
+        "fuelCapacity": 50,
+        "startingFuelCapacity": "$fuel",
+        "fuel": {"[engineGroup]:":["fuel"]},
+        "breakTriggerBeam": "fuelTank",
+    },
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"collision":true},
+         {"selfCollision":false},
+         {"frictionCoef":0.5},
+         {"nodeWeight":0.5},
+         {"engineGroup":["fuel"]},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         {"chemEnergy":50,"burnRate":1.2,"flashPoint":220,"vaporPoint":97,"specHeat":0.03,"selfIgnitionCoef":0.03,"smokePoint":220,"containerBeam":"fuelTank"},
+         ["ft1", -0.0073, 1.9357, 0.45],
+         ["ft1l", 0.2699, 1.9357, 0.45],
+         ["ft1r", -0.2845, 1.9357, 0.45],
+         ["ft2", -0.0073, 1.6671, 0.45, {"collision":false}],
+         ["ft2l", 0.2699, 1.6671, 0.45],
+         ["ft2r", -0.2845, 1.6671, 0.45],
+         {"selfIgnitionCoef":false,"selfCollision":false},
+         ["ft3", -0.0073, 1.8014, 0.45],
+         ["ft3l", 0.2699, 1.8014, 0.45],
+         ["ft3r", -0.2845, 1.8014, 0.45],
+         {"chemEnergy":false,"burnRate":false,"flashPoint":false,"vaporPoint":false,"specHeat":false,"selfIgnitionCoef":false,"smokePoint":false,"containerBeam":false},
+         {"engineGroup":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
+          {"beamSpring":101000,"beamDamp":200},
+          {"beamDeform":3800,"beamStrength":24000},
+          {"disableMeshBreaking":true,"disableTriangleBreaking":true},
+          //connect fuel particles to tank
+          {"breakGroupType":1},
+          {"breakGroup":"fueltank"},
+          {"deformLimitExpansion":""},
+          //{"highlight":{"radius":0.005, "col":"#cccc00ff" }},
+          ["ft1","r5"],
+          ["ft1","r6ll"],
+          ["ft1","r6rr"],
+
+          ["ft1l","r5"],
+          ["ft1l","r6ll"],
+          ["ft1l","r6rr"],
+
+          ["ft1r","r5"],
+          ["ft1r","r6ll"],
+          ["ft1r","r6rr"],
+          {"breakGroup":"","beamStrength":"FLT_MAX"},
+          ["ft2","r5"],
+          ["ft2","r6ll"],
+          ["ft2","r6rr"],
+          {"breakGroup":"fueltank","beamStrength":24000},
+          ["ft2l","r5"],
+          ["ft2l","r6ll"],
+          ["ft2l","r6rr"],
+
+          ["ft2r","r5"],
+          ["ft2r","r6ll"],
+          ["ft2r","r6rr"],
+
+          ["ft3","r5"],
+          ["ft3","r6ll"],
+          ["ft3","r6rr"],
+
+          ["ft3l","r5"],
+          ["ft3l","r6ll"],
+          ["ft3l","r6rr"],
+
+          ["ft3r","r5"],
+          ["ft3r","r6ll"],
+          ["ft3r","r6rr"],
+          {"breakGroupType":0},
+          {"highlight":""},
+          {"beamSpring":1000,"beamDamp":20},
+          {"beamDeform":430,"beamStrength":500},
+          //{"highlight":{"radius":0.005, "col":"#ccffffff" }},
+          ["r5rr", "r7ll", {"name":"fuelTank","containerBeam": "fuelTank"}],
+          ["r7rr", "r5ll"],
+          ["r4rr", "r2ll"],
+          ["r4ll", "r2rr"],
+          ["r4ll", "r5rr"],
+          ["r7ll", "r2rr"],
+          ["r7rr", "r2ll"],
+          ["q10l", "r4rr"],
+          ["r3ll", "r3rr"],
+          {"beamSpring":2000,"beamDamp":20},
+          {"beamDeform":430,"beamStrength":500},
+          ["r4", "r2ll"],
+          ["r4", "r2"],
+          ["r4", "r2rr"],
+          {"highlight":""},
+          {"deformLimitExpansion":1.1},
+          {"disableMeshBreaking":false,"disableTriangleBreaking":false},
+          {"breakGroup":""},
+    ],
+},
+}
