@@ -8,9 +8,10 @@ GAME="${BEAMNG_GAME:-C:/Program Files (x86)/Steam/steamapps/common/BeamNG.drive}
 USERDIR="${BEAMNG_USER:-$LOCALAPPDATA/BeamNG/BeamNG.drive/current}"
 DEST="$USERDIR/mods/unpacked/gr86_2025_bx"
 if [ "$1" != "--no-gen" ]; then
-  [ -d "$R/bx" ] || python "$R/tools/extract_bx.py" "$R" "$GAME"
+  [ -f "$R/bx/tires_F_17x7_sport.jbeam" ] || python "$R/tools/extract_bx.py" "$R" "$GAME"
   python "$R/tools/gen.py" "$R"
   python "$R/tools/gen_chassis.py" "$R"
+  python "$R/tools/gen_tires.py" "$R"
   python "$R/tools/genpc.py" "$R"
 fi
 mkdir -p "$DEST"

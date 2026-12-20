@@ -1,0 +1,19 @@
+{
+  "Configuration": "GR86 2025 Winter (6M)",
+  "Description": "The stock 2025 GR86 base on 215/45R17 studded winter tires: much more grip on ice and snow, less on bare tarmac.",
+  "Drivetrain": "RWD",
+  "Transmission": "Manual",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "NA",
+  "Body Style": "Coupe",
+  "Country": "Japan",
+  "Years": {
+    "min": 2025,
+    "max": 2025
+  },
+  "Config Type": "Custom",
+  "Value": 31300,
+  "Weight": 1275,
+  "Power": 228,
+  "Torque": 250
+}

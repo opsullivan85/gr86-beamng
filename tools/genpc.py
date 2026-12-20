@@ -67,3 +67,12 @@ info = {
     "Config Type": "Custom", "Value": 30500, "Weight": 1275, "Power": 228, "Torque": 250,
 }
 open(S + "/mod/vehicles/bx/info_gr86_2025_base_M.json", "w").write(json.dumps(info, indent=2))
+
+# --- winter variant: same car, studded winter tires on the stock wheels ---
+pc["parts"]["tire_F_17x7"] = "tire_F_215_45_17_gr86_studded"
+pc["parts"]["tire_R_17x7"] = "tire_R_215_45_17_gr86_studded"
+open(S + "/mod/vehicles/bx/gr86_2025_winter_M.pc", "w").write(json.dumps(pc, indent=2))
+info["Configuration"] = "GR86 2025 Winter (6M)"
+info["Description"] = "The stock 2025 GR86 base on 215/45R17 studded winter tires: much more grip on ice and snow, less on bare tarmac."
+info["Value"] = 31300
+open(S + "/mod/vehicles/bx/info_gr86_2025_winter_M.json", "w").write(json.dumps(info, indent=2))

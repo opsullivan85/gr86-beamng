@@ -9,11 +9,27 @@ A BeamNG mod that turns the vanilla **BX** into a 2025 Toyota GR86 base manual, 
 - **VSC/TRAC:** four modes, cycled with the "Toggle ESC Mode" binding or the radial menu: Normal, Track, TRAC Off, VSC Off. ABS is always on, as on the real car.
 - **Active Sound Control:** engine and exhaust get louder from 4,000 to 7,000 rpm, scaled by throttle. Tyre noise is louder and cabin muffling is lower (`lua/vehicle/controller/gr86_2025/activeSoundControl.lua`).
 
+## Winter variant
+`gr86_2025_winter_M.pc` is the same car on studded 215/45R17 winter tyres, modelled on the Sailun Ice Blazer WSTX. The tyre parts fit any BX config on 17x7 wheels.
+
+BeamNG has no studs, so `lua/vehicle/controller/gr86_2025/studdedTires.lua` changes each wheel's grip and noise according to the surface under it. Tuning is in `tools/tire_params.json`.
+
+Full ABS stop, 45 to 11 km/h, average deceleration (`python tools/brake_test.py ICE,SNOW,ASPHALT_WET,ASPHALT base,winter`):
+
+| Surface | Base | Winter |
+|---|---|---|
+| Ice | 0.21 g | 0.30 g |
+| Snow | 0.27 g | 0.36 g |
+| Wet asphalt | 0.74-0.82 g | 0.76 g |
+| Dry asphalt | 1.09 g | 0.92 g |
+
+`brake_test.py` needs the BeamNG MCP server and the snowy_mountain map (its test road is hard-coded). It restores the surfaces afterwards and leaves the game paused.
+
 ## Layout
 | Path | What |
 |---|---|
-| `mod/` | The mod as installed: `vehicles/bx/gr86_2025/*.jbeam`, `gr86_2025_base_M.pc`, and the Lua controller |
-| `tools/` | Generators that patch vanilla BX parts into the GR86 parts. Tuning inputs: `chassis_params.json`, `curve.json`, `dse_part.txt` |
+| `mod/` | The mod as installed: `vehicles/bx/gr86_2025/*.jbeam`, `gr86_2025_base_M.pc`, the winter config, and the Lua controllers |
+| `tools/` | Generators that patch vanilla BX parts into the GR86 parts. Tuning inputs: `chassis_params.json`, `curve.json`, `dse_part.txt`, `tire_params.json` |
 | `configs/` | Your own saved BX configs, e.g. "custom gr86 base" |
 | `bx/` | Vanilla BX source files, extracted from the game by `tools/extract_bx.py` (git-ignored) |
 

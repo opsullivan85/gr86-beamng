@@ -1,0 +1,38 @@
+{
+  "treadCoef": 0.9,
+  "softnessCoef": 0.85,
+  "nodeWeight": 0.16,
+  "treadSpring": 105000,
+  "grip": {
+    "ice": {
+      "Static": 0.96,
+      "Sliding": 1.14,
+      "Noise": 1.6
+    },
+    "snow": {
+      "Static": 0.95,
+      "Sliding": 0.98,
+      "Noise": 1.4
+    },
+    "slush": {
+      "Static": 1.0,
+      "Sliding": 1.0,
+      "Noise": 1.4
+    },
+    "wet": {
+      "Static": 0.84,
+      "Sliding": 0.84,
+      "Noise": 1.9
+    },
+    "dry": {
+      "Static": 0.8,
+      "Sliding": 0.8,
+      "Noise": 2.0
+    },
+    "other": {
+      "Static": 1.0,
+      "Sliding": 1.0,
+      "Noise": 1.5
+    }
+  }
+}
